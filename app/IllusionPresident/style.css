@@ -1,0 +1,713 @@
+/* IllusionPresident — 1072 × 1390 screen (Kindle Paperwhite 3, without the toolbar).
+   Engine constraints: no border-radius, calc(), vw or modern flexbox.
+   NF Pixels is a pixel art font: sizes in multiples of 10 px to stay sharp. */
+
+@font-face {
+    font-family: "NF Pixels";
+    src: url(assets/NFPixels-Regular.otf);
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #ffffff;
+    color: #000000;
+    font-family: "NF Pixels", sans-serif;
+    font-size: 30px;
+    -webkit-user-select: none;
+}
+
+.screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1072px;
+    height: 100%;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+/* !important: must win over the display of buttons and blocks. */
+.hidden {
+    display: none !important;
+}
+
+/* --- Top bar ------------------------------------------------------------ */
+
+.topbar {
+    position: relative;
+    height: 100px;
+}
+
+.topbar .btn {
+    position: absolute;
+    left: 0;
+    top: 20px;
+}
+
+/* Build number, right after the title. */
+h1 .build {
+    margin-left: 10px;
+    font-size: 10px;
+}
+
+/* Settings button: opens a dialog with the language and the theme (a native <select> does not work on the Kindle). */
+.topbar #settings {
+    left: auto;
+    right: 0;
+}
+
+h1 {
+    margin: 0;
+    padding-top: 30px;
+    font-size: 50px;
+    font-weight: normal;
+    text-align: center;
+}
+
+h2 {
+    margin: 6px 0 10px 0;
+    padding-bottom: 4px;
+    font-size: 30px;
+    font-weight: normal;
+    text-transform: uppercase;
+    border-bottom: 4px solid #000;
+}
+
+.label {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 20px;
+}
+
+.label.spaced {
+    margin-left: 60px;
+}
+
+.note {
+    margin: 6px 0 10px 0;
+    font-size: 20px;
+}
+
+.row {
+    height: 80px;
+    line-height: 80px;
+    margin-bottom: 10px;
+}
+
+.half {
+    display: inline-block;
+    width: 500px;
+}
+
+/* --- Buttons ------------------------------------------------------------ */
+
+/* NF Pixels draws its letters below the middle of its line (ascent 1000, descent 200,
+   lowercase 500 high): text looks too low. Button text is raised by about 0.15 em
+   with a padding-bottom taken out of the height. */
+
+.btn {
+    display: inline-block;
+    border: 4px solid #000;
+    background: #fff;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Pixel art icons (icons.js): x2 = 32 px next to text, x3 = 48 px on the main buttons. */
+.icon {
+    vertical-align: middle;
+}
+
+.icon2 {
+    width: 32px;
+    height: 32px;
+    margin-right: 10px;
+}
+
+.icon3 {
+    width: 48px;
+    height: 48px;
+    margin-right: 14px;
+}
+
+/* The text is drawn low by the font (see above): the icon goes up by the same amount. */
+.btn .icon,
+.dialog-title .icon,
+h1 .icon,
+.label .icon,
+.setting-label .icon {
+    position: relative;
+    top: -4px;
+}
+
+.btn.small {
+    height: 56px;
+    line-height: 56px;
+    padding: 0 20px 4px 20px;
+}
+
+.btn.big {
+    position: absolute;
+    left: 216px;
+    bottom: 20px;
+    width: 640px;
+    height: 94px;
+    line-height: 94px;
+    padding-bottom: 6px;
+    font-size: 40px;
+    background: #000;
+    color: #fff;
+}
+
+.btn.disabled,
+.segmented.disabled,
+.label.disabled {
+    opacity: 0.3;
+}
+
+/* − value + stepper */
+.stepper {
+    display: inline-block;
+    vertical-align: middle;
+    line-height: normal;
+}
+
+/* − and + icons (x3, 48 px) centred in a 64 px square. */
+.btn.step {
+    width: 64px;
+    height: 64px;
+    font-size: 0;
+}
+
+.btn.step .icon {
+    margin: 8px;
+}
+
+.stepper .value {
+    display: inline-block;
+    vertical-align: middle;
+    width: 80px;
+    text-align: center;
+    font-size: 40px;
+}
+
+/* Segmented selector: the active option is black */
+.segmented {
+    display: inline-block;
+    vertical-align: middle;
+    line-height: normal;
+    border: 4px solid #000;
+}
+
+.seg {
+    display: inline-block;
+    width: 70px;
+    height: 56px;
+    line-height: 56px;
+    padding-bottom: 4px;
+    text-align: center;
+    border-left: 4px solid #000;
+}
+
+.seg:first-child {
+    border-left: none;
+}
+
+.seg.wide {
+    width: 150px;
+}
+
+.seg.active {
+    background: #000;
+    color: #fff;
+}
+
+/* --- Player names ------------------------------------------------------- */
+
+.name {
+    display: inline-block;
+    width: 492px;
+    margin: 0 20px 8px 0;
+}
+
+.name:nth-child(2n) {
+    margin-right: 0;
+}
+
+.name input {
+    width: 100%;
+    height: 60px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    border: 4px solid #000;
+    font-family: "NF Pixels", sans-serif;
+    font-size: 30px;
+    background: #fff;
+    -webkit-user-select: text;
+}
+
+/* --- Rules -------------------------------------------------------------- */
+
+/* One row per rule, separated by lines; tapping anywhere on the row toggles the rule. */
+.rule {
+    height: 54px;
+    line-height: 54px;
+    padding: 4px 0 10px 0;      /* more room below: the checkbox sat on the separator */
+    border-bottom: 2px solid #000;
+}
+
+.rule.sub {
+    padding-left: 18px;
+}
+
+/* Corner "└" drawn in CSS before a sub-rule (the font has no box-drawing characters). */
+.tree {
+    display: inline-block;
+    vertical-align: middle;
+    position: relative;
+    top: -8px;
+    width: 18px;
+    height: 20px;
+    margin-right: 14px;
+    border-left: 4px solid #000;
+    border-bottom: 4px solid #000;
+}
+
+/* Checkbox icon (box_on / box_off, x3). */
+.rule .icon3 {
+    margin-right: 16px;
+}
+
+/* "i" button: x2 icon in a 40 px square. */
+.btn.info {
+    float: right;
+    width: 40px;
+    height: 40px;
+    margin-top: 3px;
+    line-height: 0;
+    font-size: 0;
+}
+
+.btn.info .icon {
+    top: 0;
+    margin: 4px;
+}
+
+/* --- Game board --------------------------------------------------------- */
+
+#round-label {
+    position: absolute;
+    right: 0;
+    top: 30px;
+}
+
+#players {
+    position: absolute;
+    left: 30px;
+    top: 100px;
+    width: 1012px;
+}
+
+.pbox {
+    display: inline-block;
+    position: relative;
+    vertical-align: top;
+    width: 188px;
+    height: 110px;              /* 40 + 32 + 32, and 6 px under the last line (10 players: 2 rows above the pile) */
+    margin: 0 8px 10px 0;
+    border: 4px solid #000;
+    overflow: hidden;
+}
+
+.pbox:nth-child(5n) {
+    margin-right: 0;
+}
+
+.pname {
+    height: 40px;
+    line-height: 36px;
+    padding: 0 8px 4px 8px;
+    white-space: nowrap;
+}
+
+.pname.me {
+    background: #000;
+    color: #fff;
+}
+
+/* Role (icon + name) and card count (card icon + number), one 32 px icon per line. */
+.prole,
+.pcount {
+    height: 32px;
+    line-height: 32px;
+    padding: 0 6px;
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+/* Number of cards: same size as the names, to read it at a glance. */
+.pcount {
+    font-size: 30px;
+}
+
+.prole .icon2,
+.pcount .icon2 {
+    vertical-align: top;
+    margin-right: 6px;
+}
+
+/* Status, bottom right: pass icon, or role icon + place once out. */
+.pbadge {
+    position: absolute;
+    right: 4px;
+    top: 72px;                  /* on the card count line */
+    height: 32px;
+    font-size: 0;
+}
+
+.pbadge .icon2 {
+    vertical-align: top;
+    margin-right: 0;
+}
+
+.pplace {
+    display: inline-block;
+    vertical-align: top;
+    min-width: 32px;
+    height: 32px;
+    line-height: 28px;
+    margin-left: 4px;
+    text-align: center;
+    font-size: 30px;
+    background: #000;
+    color: #fff;
+}
+
+.badge {
+    position: absolute;
+    right: -8px;
+    top: -14px;
+    min-width: 40px;
+    height: 36px;
+    line-height: 36px;
+    padding: 0 6px 4px 6px;
+    text-align: center;
+    background: #000;
+    color: #fff;
+}
+
+/* Number of selected cards in a pile: at the bottom, clear of the neighbour's ×N badge. */
+.badge.sel {
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: 12px;
+    margin-left: -24px;
+    background: #fff;
+    color: #000;
+    border: 4px solid #000;
+    height: 28px;
+    line-height: 28px;
+}
+
+#pile {
+    position: absolute;
+    left: 0;
+    top: 356px;
+    width: 1072px;
+    height: 420px;
+    text-align: center;
+}
+
+#pile-hint {
+    height: 40px;
+}
+
+#pile-cards {
+    height: 328px;
+    margin: 4px 0 6px 0;
+}
+
+.stack {
+    display: inline-block;
+    position: relative;
+    height: 328px;
+}
+
+.stack img {
+    position: absolute;
+    top: 0;
+    width: 232px;
+    height: 328px;
+}
+
+/* ×N of the pile: level with the top of the cards, so it never covers the hint text above. */
+.stack .badge {
+    top: 0;
+    right: -12px;
+}
+
+#toast {
+    position: absolute;
+    left: 136px;
+    top: 780px;
+    width: 760px;
+    padding: 16px 20px 20px 20px;
+    background: #000;
+    color: #fff;
+    text-align: center;
+    line-height: 40px;
+}
+
+#hand-area {
+    position: absolute;
+    left: 0;
+    top: 890px;
+    width: 1072px;
+}
+
+/* 8 slots of 116 px (card + shadow) with 16 px gaps, centred in the 1072 px screen. */
+#hand {
+    height: 188px;
+    padding: 24px 0 0 16px;
+    white-space: nowrap;
+    font-size: 0;
+}
+
+.slot {
+    display: inline-block;
+    position: relative;
+    vertical-align: bottom;
+    margin-right: 16px;
+    font-size: 30px;
+}
+
+.slot img {
+    display: block;
+    width: 116px;
+    height: 164px;
+}
+
+.slot.dim img {
+    opacity: 0.35;
+}
+
+.slot.selected {
+    top: -24px;
+}
+
+.actions {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.btn.action {
+    width: 420px;
+    height: 94px;
+    line-height: 94px;
+    padding-bottom: 6px;
+    margin: 0 16px;
+    font-size: 40px;
+}
+
+.btn.dark {
+    background: #000;
+    color: #fff;
+}
+
+/* --- Hand-over, scores, dialog ------------------------------------------ */
+
+#transition-title {
+    margin-top: 360px;
+    font-size: 50px;
+    text-align: center;
+}
+
+#transition-recap {
+    margin-top: 60px;
+    line-height: 46px;
+    text-align: center;
+}
+
+.score-row {
+    height: 70px;
+    line-height: 66px;
+    border-bottom: 2px solid #000;
+}
+
+.score-pts {
+    float: right;
+}
+
+#dialog {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#dialog-box {
+    position: absolute;
+    left: 136px;
+    top: 480px;
+    width: 740px;
+    padding: 30px 20px;
+    background: #fff;
+    border: 6px solid #000;
+    text-align: center;
+}
+
+.dialog-title {
+    margin-bottom: 24px;
+    font-size: 40px;
+}
+
+.exchange-row {
+    margin-bottom: 20px;
+    font-size: 0;
+}
+
+.exchange-row div {
+    margin-bottom: 8px;
+    font-size: 30px;
+}
+
+.exchange-row img {
+    width: 116px;
+    height: 164px;
+    margin: 0 6px;
+}
+
+.btn.closebtn {
+    min-width: 200px;
+    height: 72px;
+    line-height: 72px;
+    padding: 0 16px 4px 16px;
+}
+
+#dialog-box.wide {
+    left: 66px;
+    top: 200px;
+    width: 880px;
+    text-align: left;
+}
+
+#dialog-box.wide .dialog-title,
+#dialog-box.wide .closebtn-row {
+    text-align: center;
+}
+
+.info-text p {
+    margin: 0 0 16px 0;
+    font-size: 20px;
+    line-height: 30px;
+}
+
+/* Dialog buttons (settings choices have their own class: board.js handles .choice). */
+.btn.choice,
+.btn.setting-choice {
+    min-width: 100px;
+    height: 72px;
+    line-height: 72px;
+    padding: 0 16px 4px 16px;
+    margin: 8px;
+}
+
+/* --- JS errors (no console on the Kindle) ------------------------------- */
+
+#errors {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #000;
+    color: #fff;
+    font-family: monospace;
+    font-size: 18px;
+    padding: 8px;
+    display: none;
+}
+
+.setting-label {
+    margin-top: 10px;
+    font-size: 30px;
+}
+
+.setting-row {
+    margin-bottom: 10px;
+}
+
+/* Full-screen flash forcing a complete e-ink refresh: the opposite colour of the theme. */
+#flash {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+}
+
+/* --- Dark theme ------------------------------------------------------------
+   Every colour of the app is pure black or white: the dark theme swaps them, rule by rule
+   (the Kindle engine has no CSS variables). Enabled by the "theme-dark" class on <body>. */
+
+body.theme-dark {
+    background: #000;
+    color: #fff;
+}
+
+.theme-dark h2,
+.theme-dark .rule,
+.theme-dark .score-row {
+    border-bottom-color: #fff;
+}
+
+.theme-dark .btn,
+.theme-dark .segmented,
+.theme-dark .seg,
+.theme-dark .name input,
+.theme-dark .pbox,
+.theme-dark .tree {
+    border-color: #fff;
+}
+
+.theme-dark .btn,
+.theme-dark .name input {
+    background: #000;
+    color: #fff;
+}
+
+.theme-dark .btn.big,
+.theme-dark .btn.dark,
+.theme-dark .seg.active,
+.theme-dark .pname.me,
+.theme-dark .badge,
+.theme-dark #toast {
+    background: #fff;
+    color: #000;
+}
+
+.theme-dark .pplace {
+    background: #fff;
+    color: #000;
+}
+
+.theme-dark .badge.sel {
+    background: #000;
+    color: #fff;
+    border-color: #fff;
+}
+
+.theme-dark #dialog-box {
+    background: #000;
+    border-color: #fff;
+}
+
+.theme-dark #flash {
+    background: #fff;
+}

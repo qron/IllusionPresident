@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Screen test</title>
+    <style>
+        body { margin: 0; font-family: sans-serif; font-size: 26px; }
+        .page { padding: 16px 20px; }
+        table.info { border-collapse: collapse; width: 100%; font-size: 22px; }
+        table.info td { border: 1px solid #000; padding: 6px 8px; }
+        .btn { display: inline-block; padding: 14px 22px; margin: 6px 8px 6px 0; border: 3px solid #000; }
+        .btn.dark { background: #000; color: #fff; }
+        h1 { font-size: 34px; margin: 0 0 8px 0; } h2 { font-size: 26px; border-bottom: 2px solid #000; }
+        .small { font-size: 20px; }
+        #errors { position: absolute; left: 0; right: 0; bottom: 0; background: #000; color: #fff; display: none; font-family: monospace; font-size: 18px; }
+    </style>
+    <style>
+        html, body { width: 100%; height: 100%; overflow: hidden; }
+        #frame { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border: 4px solid #000; }
+        .corner { position: absolute; width: 40px; height: 40px; background: #000; }
+        #ruler { position: relative; width: 1072px; height: 50px; border-top: 2px solid #000; border-bottom: 2px solid #000; box-sizing: border-box; margin: 8px 0 0 -20px; }
+        .tick { position: absolute; top: 0; width: 2px; height: 100%; background: #000; }
+        .tick span { position: absolute; top: 14px; left: 4px; font-size: 16px; }
+        .btn { font-size: 22px; padding: 10px 14px; }
+        #out { font-family: monospace; font-size: 17px; border: 1px solid #000; height: 330px; overflow: hidden; padding: 4px; word-wrap: break-word; }
+    </style>
+</head>
+<body>
+<div id="frame">
+    <div class="corner" style="left:0; top:0"></div>
+    <div class="corner" style="right:0; top:0"></div>
+    <div class="corner" style="left:0; bottom:0"></div>
+    <div class="corner" style="right:0; bottom:0"></div>
+</div>
+<div class="page" style="position:relative">
+    <h1>Screen test (full screen)</h1>
+    <p class="small">Toolbar disabled in config.xml, scrolling blocked. The 4 squares and the frame must touch the edges of the screen.</p>
+    <table class="info" id="t"></table>
+    <div id="ruler"></div>
+
+    <h2>Quit the app (try in order)</h2>
+    <div class="btn dark" id="q1">1. appmgr.back</div><div class="btn dark" id="q2">2. appmgr.start home</div><div class="btn dark" id="q4">3. window.close</div>
+
+
+    <h2>Log</h2>
+    <div id="out"></div>
+</div>
+<div id="errors"></div>
+<script>
+    window.onerror = function (m, u, l) { var b = document.getElementById("errors"); b.style.display = "block"; b.innerHTML += m + " (line " + l + ")<br>"; };
+    function $id(id) { return document.getElementById(id); }
+    function addRow(t, a, b) { var tr = document.createElement("tr"); tr.innerHTML = "<td>" + a + "</td><td>" + b + "</td>"; $id(t).appendChild(tr); }
+    function onTap(el, fn) { el.addEventListener("click", fn, false); }
+</script>
+<script>
+        function out(s) { $id("out").innerHTML = s + "<br>" + $id("out").innerHTML; }
+    function attempt(label, fn) {
+        try { var r = fn(); out(label + " → called" + (r !== undefined ? " (returned: " + r + ")" : "")); }
+        catch (e) { out(label + " → ERROR: " + e.message); }
+    }
+
+    var r = $id("ruler");
+    for (var x = 0; x <= 1000; x += 100) {
+        var tk = document.createElement("div");
+        tk.className = "tick";
+        tk.style.left = x + "px";
+        tk.innerHTML = "<span>" + x + "</span>";
+        r.appendChild(tk);
+    }
+    function measure() {
+        $id("t").innerHTML = "";
+        addRow("t", "innerWidth × innerHeight", window.innerWidth + " × " + window.innerHeight);
+        addRow("t", "100% frame (width × height)", $id("frame").offsetWidth + " × " + $id("frame").offsetHeight);
+    }
+    measure();
+    window.addEventListener("resize", function () { measure(); out("resize: " + window.innerWidth + " × " + window.innerHeight); }, false);
+
+    onTap($id("q1"), function () { attempt("appmgr.back()", function () { return kindle.appmgr.back(); }); });
+    onTap($id("q2"), function () { attempt("appmgr.start(home)", function () { return kindle.appmgr.start("app://com.lab126.booklet.home"); }); });
+    onTap($id("q4"), function () { attempt("window.close()", function () { return window.close(); }); });
+
+</script>
+</body>
+</html>

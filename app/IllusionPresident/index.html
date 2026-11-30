@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IllusionPresident</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Texts come from i18n.js: data-i18n="key" for fixed texts, the scripts fill in the rest. -->
+    <!-- Icons come from icons.js: data-icon="name" (data-scale 2 or 3, data-inverted="1" on a black button). -->
+
+    <!-- Configuration screen -->
+    <div id="screen-config" class="screen">
+        <div class="topbar">
+            <div class="btn small" data-action="quit"><span data-icon="back"></span><span data-i18n="quit"></span></div>
+            <h1>IllusionPresident<span class="build" data-i18n="build" data-n="{{BUILD}}"></span></h1>
+            <div class="btn small" id="settings" data-action="settings"><span data-icon="settings"></span><span data-i18n="settings"></span></div>
+        </div>
+
+        <h2 data-i18n="playersSection"></h2>
+        <div class="row">
+            <div class="half">
+                <span class="label"><span data-icon="human"></span><span data-i18n="players"></span></span>
+                <div class="stepper">
+                    <div class="btn step" data-action="players-" id="players-minus"><span data-icon="minus" data-scale="3"></span></div><div class="value" id="players-value"></div><div class="btn step" data-action="players+" id="players-plus"><span data-icon="plus" data-scale="3"></span></div>
+                </div>
+            </div>
+            <div class="half">
+                <span class="label"><span data-icon="bot"></span><span data-i18n="ofWhichBots"></span></span>
+                <div class="stepper">
+                    <div class="btn step" data-action="bots-" id="bots-minus"><span data-icon="minus" data-scale="3"></span></div><div class="value" id="bots-value"></div><div class="btn step" data-action="bots+" id="bots-plus"><span data-icon="plus" data-scale="3"></span></div>
+                </div>
+            </div>
+        </div>
+        <div id="names"></div>
+        <p class="note" id="names-note"></p>
+
+        <h2 data-i18n="gameSection"></h2>
+        <div class="row">
+            <span class="label" data-i18n="decks"></span>
+            <div class="segmented" id="decks">
+                <div class="seg" data-action="decks" data-value="1">1</div><div class="seg" data-action="decks" data-value="2">2</div>
+            </div>
+            <span class="label spaced" id="speed-label" data-i18n="botSpeed"></span>
+            <div class="segmented" id="speed">
+                <div class="seg wide" data-action="speed" data-value="fast" data-i18n="speedFast"></div><div class="seg wide" data-action="speed" data-value="normal" data-i18n="speedNormal"></div><div class="seg wide" data-action="speed" data-value="slow" data-i18n="speedSlow"></div>
+            </div>
+        </div>
+
+        <h2 data-i18n="rulesSection"></h2>
+        <div id="rules"></div>
+
+        <div class="btn big" data-action="launch" id="launch"><span data-icon="play" data-scale="3" data-inverted="1"></span><span data-i18n="startGame"></span></div>
+    </div>
+
+    <!-- Game board -->
+    <div id="screen-game" class="screen hidden">
+        <div class="topbar">
+            <div class="btn small" id="btn-end"></div>
+            <div id="round-label"></div>
+        </div>
+        <div id="players"></div>
+
+        <div id="pile">
+            <div id="pile-hint"></div>
+            <div id="pile-cards"></div>
+            <div id="pile-by"></div>
+        </div>
+
+        <div id="hand-area">
+            <div id="hand"></div>
+            <div class="actions">
+                <div class="btn action dark" id="btn-play"></div><div class="btn action" id="btn-pass"></div>
+            </div>
+        </div>
+        <div id="toast" class="hidden"></div>
+    </div>
+
+    <!-- Hand-over screen: hides the game while the reader changes hands -->
+    <div id="screen-transition" class="screen hidden">
+        <div id="transition-title"></div>
+        <div id="transition-recap"></div>
+        <div class="btn big" id="transition-ok"></div>
+    </div>
+
+    <!-- Scores -->
+    <div id="screen-scores" class="screen hidden">
+        <div class="topbar"><h1 id="scores-title"></h1></div>
+        <div id="scores"></div>
+        <p class="note" id="scores-note"></p>
+        <div class="btn big" id="scores-close"></div>
+    </div>
+
+    <!-- Dialog (×N choice, confirmation, information) -->
+    <div id="dialog" class="hidden">
+        <div id="dialog-box"></div>
+    </div>
+
+    <!-- Full-screen flash that forces a complete e-ink refresh (see refreshScreen in board.js). -->
+    <div id="flash" class="hidden"></div>
+
+    <div id="errors"></div>
+
+    <script src="js/polyfill.min.js"></script>
+    <script src="js/jquery.js"></script>
+    <script src="i18n.js"></script>
+    <script src="icons.js"></script>
+    <script src="engine.js"></script>
+    <script src="bots.js"></script>
+    <script src="board.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
