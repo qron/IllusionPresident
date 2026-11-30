@@ -104,6 +104,10 @@ python3 tools/build.py                    # assembler l'app dans build/
 
 Contraintes du moteur web de la Kindle, mesurées sur la Paperwhite 3 : **JavaScript ES5 uniquement**, flexbox seulement en `display: -webkit-box`, pas de `border-radius`, `calc()`, `vw`, `Function.bind`, `Promise`, ni d'événements tactiles (utiliser `click`). Écran utile de **1072 × 1390 px** sans la barre d'outils. Plus de détails dans [`docs/Brief.md`](docs/Brief.md).
 
+## Contribuer
+
+Les issues et les pull requests sont les bienvenues : signalements de bugs, variantes de règles, traductions, améliorations. Les retours depuis **d'autres modèles de Kindle** sont particulièrement précieux, puisque seule la Paperwhite 3 a pu être testée sur un vrai appareil : indiquez le modèle et le firmware utilisés, ce qui fonctionne ou non, et joignez si possible une photo de l'écran.
+
 ## En chiffres
 
 IllusionPresident a été construit en une seule conversation avec [Claude Code](https://claude.com/claude-code) (Claude Opus 5.5), du premier brief jusqu'aux icônes. Chiffres tirés du journal de la conversation, du 28 novembre 2026 (16 h) au 30 novembre (minuit) :
