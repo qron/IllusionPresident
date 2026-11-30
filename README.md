@@ -6,6 +6,8 @@ The card game **President** (also known as Scum or Asshole) for **jailbroken Kin
 
 Built on [IllusionChess](https://github.com/penguins184/IllusionChess): a web app run by Mesquite, the Kindle's web engine, installed and launched by a scriptlet.
 
+**[Download the latest release](https://github.com/qron/IllusionPresident/releases/latest)** (see [Installing on the Kindle](#installing-on-the-kindle)).
+
 | Configuration | Board | End of a trick | Dark theme |
 |---|---|---|---|
 | <img src="docs/captures/en/configuration.png" alt="Configuration" width="200"> | <img src="docs/captures/en/board.png" alt="Board" width="200"> | <img src="docs/captures/en/end-of-trick.png" alt="Cumulative set" width="200"> | <img src="docs/captures/en/board-dark.png" alt="Dark theme" width="200"> |

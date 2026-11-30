@@ -6,6 +6,8 @@ Le jeu de cartes **Président** (aussi appelé Trou du cul) pour **Kindle jailbr
 
 Construit sur la base d'[IllusionChess](https://github.com/penguins184/IllusionChess) : une app web exécutée par Mesquite, le moteur web de la Kindle, installée et lancée par un scriptlet.
 
+**[Télécharger la dernière version](https://github.com/qron/IllusionPresident/releases/latest)** (voir [Installation sur la Kindle](#installation-sur-la-kindle)).
+
 | Configuration | Plateau | Fin d'un pli | Thème sombre |
 |---|---|---|---|
 | <img src="docs/captures/fr/configuration.png" alt="Configuration" width="200"> | <img src="docs/captures/fr/board.png" alt="Plateau" width="200"> | <img src="docs/captures/fr/end-of-trick.png" alt="Série cumulée" width="200"> | <img src="docs/captures/fr/board-dark.png" alt="Thème sombre" width="200"> |
