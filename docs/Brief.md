@@ -56,6 +56,17 @@ Jeu de cartes **Président** pour Kindle jailbreakée (Paperwhite 3, écran 1072
 - Option dans **Settings / Paramètres** : « Screen refresh » / « Rafraîchissement » : **À chaque pli** (par défaut) | **Désactivé**.
 - `kindle.dev.setSensitivity(true, n)` rafraîchit aussi l'écran, mais beaucoup trop souvent (même à 50) : écarté.
 
+## Autres modèles de Kindle
+
+- La mise en page est dessinée pour la Paperwhite 3 (zone utile 1072 × 1390). `layout.js` l'adapte aux écrans plus grands en injectant une feuille de style calculée d'après la taille de la fenêtre :
+  - ce qui occupe la largeur s'étire (barre du haut, sections, règles, colonnes de la configuration) ;
+  - les tailles en pixels ne changent pas (cartes, icônes, boutons : le pixel art reste net), on adapte leur **nombre** : cadres des joueurs par ligne (élargis pour remplir la ligne), emplacements de la main (8 sur PW3, 9 sur PW5 et PW 2024, 13 sur Scribe) ;
+  - la hauteur supplémentaire se répartit : main et boutons ancrés en bas, pile, toast, dialogues et écran de transition descendus de la moitié.
+- La main est centrée sur le plateau (sur tous les écrans).
+- Sur PW3, la hauteur lue au démarrage peut être fausse (1448 au lieu de 1390) : à 1072 px de large, la hauteur est ignorée (mise en page identique au pixel près à la version d'origine) ; sur les écrans plus larges, la mise en page est recalculée au redimensionnement et à chaque changement d'écran.
+- **Testé virtuellement** (Chrome à la taille de l'écran) : PW5 1236 × 1648, PW 2024 / Oasis 2-3 / Colorsoft 1264 × 1680, Scribe 1860 × 2480. Les modèles à 1072 × 1448 (PW4, Voyage, Oasis 1, Kindle 2022/2024) ont la mise en page de la PW3.
+- Non pris en charge : écrans plus petits (PW1/PW2 758 × 1024, Kindle d'entrée de gamme jusqu'en 2019 600 × 800), qui demanderaient une mise en page compacte et des cartes plus petites.
+
 ## Sprites
 
 - Source : [FREE Pixel Art Playing Cards](https://kerenel.itch.io/pixelart-cards) de KereneL, licence **CC0**. Planche `sprites/kerenel/updated-card-2026.png` : 15 colonnes × 6 lignes de cartes de **56 × 80 px**.

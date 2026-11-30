@@ -48,6 +48,7 @@ Measured on a Paperwhite 3, firmware 5.12.4 (measure again on another model with
 - Dimensions read in JS **at load time** can be wrong (1448 high while the toolbar takes part of it): lay out in CSS (`height: 100%`, absolute positions), do not rely on `innerHeight` at startup.
 - `html, body { overflow: hidden; }` removes the scrollbar.
 - Physical size: 300 ppi, i.e. ~9 cm wide. A 124 px card is ~1 cm wide.
+- **Other models**: most recent Kindles are also 300 ppi (a pixel has the same physical size), only the resolution changes: Paperwhite 5 1236 × 1648; Paperwhite 2024, Oasis 2/3, Colorsoft 1264 × 1680; Scribe 1860 × 2480; Paperwhite 4, Voyage, Oasis 1, Kindle 2022/2024 1072 × 1448 like the PW3. Older ones are smaller and less dense (Paperwhite 1/2 758 × 1024, basic Kindles up to 2019 600 × 800). To support them, keep pixel sizes (pixel art stays sharp) and adapt counts and positions: IllusionPresident's `layout.js` injects a stylesheet computed from the window size, ignores the height at the base width (it can be wrong at startup, see above) and computes again on `resize` and at each screen change. Test each size in Chrome (puppeteer viewport), and compare the base size pixel by pixel with a seeded `Math.random` to make sure it did not move.
 
 ## 4. What the engine supports (measured on PW3 5.12.4)
 

@@ -50,7 +50,9 @@ On macOS, `tools/deploy.sh` builds and copies in one go (Kindle mounted at `/Vol
 
 **Updating**: the Kindle's Home button pauses the app without closing it; after copying a new version, **restart the Kindle** to load it. The build number is shown next to the title on the configuration screen.
 
-**Tested on**: Kindle Paperwhite 3 (2015), firmware 5.12.4, WinterBreak2 jailbreak. The interface is laid out for a 1072 × 1448 px screen; other models should work, with the layout to be adapted.
+**Tested on**: Kindle Paperwhite 3 (2015), firmware 5.12.4, WinterBreak2 jailbreak.
+
+**Other models**: the layout adapts to larger screens (more hand slots and player boxes per row, height spread out; cards and icons keep their size so the pixel art stays sharp). This was **only tested virtually**, in a desktop browser at the screen size, for the Paperwhite 5 (1236 × 1648), the Paperwhite 2024, Oasis 2/3 and Colorsoft (1264 × 1680) and the Scribe (1860 × 2480). Models with the Paperwhite 3 resolution (1072 × 1448: Paperwhite 4, Voyage, Oasis 1, Kindle 2022/2024) get the same layout as the Paperwhite 3. Older models with a smaller screen (Paperwhite 1/2, basic Kindles up to 2019) are not supported. Feedback from other models is welcome: open an issue with the model and firmware.
 
 ## Claude Code skill: Kindle homebrew development
 
@@ -71,6 +73,7 @@ app/IllusionPresident/
 ├── board.js      game board: display and turn sequence
 ├── script.js     configuration screen, navigation
 ├── i18n.js       dictionaries of every displayed text (en, fr)
+├── layout.js     adapts the layout to screens larger than the Paperwhite 3's
 ├── icons.js      pixel art icons, in the theme's colour
 ├── img/          cards_x2/ (hand) and cards_x4/ (trick pile), with drop shadow;
 │                 icons_x2/ (32 px) and icons_x3/ (48 px); *_dark: dark theme versions

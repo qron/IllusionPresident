@@ -109,6 +109,7 @@ function humanCount() {
 // ---------------------------------------------------------------------------
 
 function showScreen(id) {
+    Layout.apply();     // the height read at startup may have been wrong (see layout.js)
     $(".screen").addClass("hidden");
     $("#" + id).removeClass("hidden");
 }

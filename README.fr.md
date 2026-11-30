@@ -50,7 +50,9 @@ Sur macOS, `tools/deploy.sh` fait le build et la copie d'un coup (Kindle montée
 
 **Mise à jour** : le bouton Accueil de la Kindle met l'app en pause sans la fermer ; après avoir copié une nouvelle version, **redémarrer la Kindle** pour la charger. Le numéro de build est affiché à côté du titre sur l'écran de configuration.
 
-**Testé sur** : Kindle Paperwhite 3 (2015), firmware 5.12.4, jailbreak WinterBreak2. L'interface est dessinée pour un écran de 1072 × 1448 px ; d'autres modèles devraient fonctionner, avec une mise en page à adapter.
+**Testé sur** : Kindle Paperwhite 3 (2015), firmware 5.12.4, jailbreak WinterBreak2.
+
+**Autres modèles** : la mise en page s'adapte aux écrans plus grands (plus d'emplacements dans la main et de cadres de joueurs par ligne, hauteur répartie ; les cartes et les icônes gardent leur taille pour que le pixel art reste net). Elle n'a été **testée que virtuellement**, dans un navigateur d'ordinateur à la taille de l'écran, pour la Paperwhite 5 (1236 × 1648), la Paperwhite 2024, les Oasis 2/3 et la Colorsoft (1264 × 1680) et la Scribe (1860 × 2480). Les modèles à la résolution de la Paperwhite 3 (1072 × 1448 : Paperwhite 4, Voyage, Oasis 1, Kindle 2022/2024) ont la même mise en page que la Paperwhite 3. Les modèles plus anciens à petit écran (Paperwhite 1/2, Kindle d'entrée de gamme jusqu'en 2019) ne sont pas pris en charge. Les retours sur d'autres modèles sont bienvenus : ouvrir une issue en précisant le modèle et le firmware.
 
 ## Skill Claude Code : développer des homebrews Kindle
 
@@ -71,6 +73,7 @@ app/IllusionPresident/
 ├── board.js      plateau : affichage et enchaînement des tours
 ├── script.js     écran de configuration, navigation
 ├── i18n.js       dictionnaires de tous les textes affichés (en, fr)
+├── layout.js     adapte la mise en page aux écrans plus grands que celui de la Paperwhite 3
 ├── icons.js      icônes pixel art, dans la couleur du thème
 ├── img/          cards_x2/ (main) et cards_x4/ (pile), avec ombre portée ;
 │                 icons_x2/ (32 px) et icons_x3/ (48 px) ; *_dark : versions thème sombre

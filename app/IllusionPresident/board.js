@@ -5,7 +5,6 @@
 
 var Board = (function (E, Bots, I18n) {
     var t = I18n.t;
-    var SLOTS = 8;                    // hand slots, card backs included
     var TOAST_MS = 3000;
     var BOT_DELAYS = { fast: 2000, normal: 3000, slow: 4000 };
 
@@ -223,13 +222,13 @@ var Board = (function (E, Bots, I18n) {
         return piles;
     }
 
-    // Split into pages of SLOTS slots; a card back acts as "previous" / "next".
+    // Split into pages of Layout.handSlots slots (8 on a Paperwhite 3); a card back acts as "previous" / "next".
     function paginate(total) {
         var pages = [];
         var i = 0;
         while (i < total) {
             var first = pages.length === 0;
-            var room = SLOTS - (first ? 0 : 1);
+            var room = Layout.handSlots - (first ? 0 : 1);
             var take = total - i <= room ? total - i : room - 1;
             pages.push({ start: i, count: take, prev: !first, next: i + take < total });
             i += take;
@@ -401,6 +400,7 @@ var Board = (function (E, Bots, I18n) {
     }
 
     function showTransition(p, subtitle) {
+        Layout.apply();
         viewer = -1;
         $("#screen-game").addClass("hidden");
         // Current trick only: ignore everything before the last won trick.
@@ -569,6 +569,7 @@ var Board = (function (E, Bots, I18n) {
 
     // order: [{ name, bot }] in turn order; settings: configuration screen settings.
     function start(order, settings, exitCallback) {
+        Layout.apply();
         onExit = exitCallback;
         botDelay = BOT_DELAYS[settings.speed] || BOT_DELAYS.normal;
         cardTheme = settings.theme === "dark" ? "_dark" : "";

@@ -1,4 +1,5 @@
-/* IllusionPresident — 1072 × 1390 screen (Kindle Paperwhite 3, without the toolbar).
+/* IllusionPresident — drawn for a 1072 × 1390 screen (Kindle Paperwhite 3, without the toolbar);
+   layout.js adapts widths and positions to larger screens.
    Engine constraints: no border-radius, calc(), vw or modern flexbox.
    NF Pixels is a pixel art font: sizes in multiples of 10 px to stay sharp. */
 
@@ -470,11 +471,13 @@ h1 .icon,
     width: 1072px;
 }
 
-/* 8 slots of 116 px (card + shadow) with 16 px gaps, centred in the 1072 px screen. */
+/* Slots of 116 px (card + shadow) with 16 px gaps (8 in the 1072 px screen), centred.
+   Each slot has its gap on its right: the 16 px left padding balances the last one. */
 #hand {
     height: 188px;
     padding: 24px 0 0 16px;
     white-space: nowrap;
+    text-align: center;
     font-size: 0;
 }
 
